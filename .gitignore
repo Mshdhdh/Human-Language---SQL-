@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

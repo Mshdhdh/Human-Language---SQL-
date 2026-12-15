@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask-SQL — Clarification-First Text-to-SQL Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Ask-SQL</h1>
+          <p class="subtitle">Clarification-First Text-to-SQL Engine</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="engine-badge" class="status-pill" title="Active inference backend">
+          <span class="dot"></span>
+          <span id="engine-badge-text">Connecting...</span>
+        </div>
+        <button id="new-session-btn" class="btn btn-secondary" type="button" title="Start a fresh conversation">
+          New Session
+        </button>
+        <a href="/docs" target="_blank" rel="noopener" class="btn btn-ghost">API Docs</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="sidebar-section">
+          <div class="section-header">
+            <h2>Example Questions</h2>
+            <span class="muted-tag">1-click</span>
+          </div>
+          <div id="examples-list" class="examples-list"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-header">
+            <h2>Database Schema</h2>
+            <span id="schema-engine-tag" class="muted-tag">SQLite</span>
+          </div>
+          <div id="schema-tree" class="schema-tree"></div>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <div id="timeline" class="timeline">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-badge">Zero Silent Guesses</div>
+            <h2>Ask your retail database in plain English</h2>
+            <p>
+              Vague questions like <em>"Top products"</em> or <em>"Revenue recently"</em> trigger
+              targeted clarifications instead of silent assumptions. Clear questions execute
+              immediately inside a read-only SQLite authorizer sandbox.
+            </p>
+            <div class="arch-flow">
+              <span>Question</span>
+              <span class="arrow">→</span>
+              <span>Ambiguity Check</span>
+              <span class="arrow">→</span>
+              <span>Clarify (if needed)</span>
+              <span class="arrow">→</span>
+              <span>SQLite Authorizer</span>
+              <span class="arrow">→</span>
+              <span>Results &amp; Chart</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="ask-form" class="composer">
+          <div id="session-context-bar" class="session-context-bar hidden">
+            <span id="session-context-text">Follow-up mode active</span>
+            <button id="reset-context-btn" type="button" class="link-btn">Clear context</button>
+          </div>
+          <div class="composer-row">
+            <input
+              id="question-input"
+              type="text"
+              placeholder='Ask a question — e.g. "Top products" or "Show revenue by region"'
+              autocomplete="off"
+              maxlength="1000"
+              required
+            />
+            <button id="ask-submit-btn" type="submit" class="btn btn-primary">
+              <span>Ask</span>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

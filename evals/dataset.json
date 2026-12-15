@@ -1,0 +1,72 @@
+[
+  {
+    "id": "clear_rev_by_region",
+    "question": "Show revenue by region",
+    "expected_status": "ready",
+    "reference_sql": "SELECT c.region AS region, SUM(o.quantity * p.price) AS value FROM orders o JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = o.product_id GROUP BY 1 ORDER BY value DESC"
+  },
+  {
+    "id": "clear_top5_units",
+    "question": "Top 5 products by units sold",
+    "expected_status": "ready",
+    "reference_sql": "SELECT p.name AS product, SUM(o.quantity) AS value FROM orders o JOIN products p ON p.id = o.product_id GROUP BY 1 ORDER BY value DESC LIMIT 5"
+  },
+  {
+    "id": "clear_count_completed_category",
+    "question": "Count completed orders by category",
+    "expected_status": "ready",
+    "reference_sql": "SELECT p.category AS category, COUNT(*) AS value FROM orders o JOIN products p ON p.id = o.product_id WHERE o.status = 'completed' GROUP BY 1 ORDER BY value DESC"
+  },
+  {
+    "id": "clear_worst_3_categories_units",
+    "question": "Worst 3 categories by units sold",
+    "expected_status": "ready",
+    "reference_sql": "SELECT p.category AS category, SUM(o.quantity) AS value FROM orders o JOIN products p ON p.id = o.product_id GROUP BY 1 ORDER BY value ASC LIMIT 3"
+  },
+  {
+    "id": "clear_orders_this_year_ship_date",
+    "question": "How many orders shipped this year",
+    "expected_status": "ready",
+    "reference_sql": "SELECT COUNT(*) AS value FROM orders o WHERE o.ship_date >= strftime('%Y-01-01', 'now')"
+  },
+  {
+    "id": "ambig_top_products",
+    "question": "Top products",
+    "expected_status": "clarify",
+    "expected_clarify_ids": ["metric", "top_n"],
+    "answers": {"metric": "Units sold", "top_n": "3"},
+    "reference_sql": "SELECT p.name AS product, SUM(o.quantity) AS value FROM orders o JOIN products p ON p.id = o.product_id GROUP BY 1 ORDER BY value DESC LIMIT 3"
+  },
+  {
+    "id": "ambig_revenue_recent",
+    "question": "Show revenue recently",
+    "expected_status": "clarify",
+    "expected_clarify_ids": ["time", "date_col"],
+    "answers": {"time": "Last 30 days", "date_col": "order_date"},
+    "reference_sql": "SELECT SUM(o.quantity * p.price) AS value FROM orders o JOIN products p ON p.id = o.product_id WHERE o.order_date >= date('now', '-30 day')"
+  },
+  {
+    "id": "ambig_top_products_30_days",
+    "question": "Top products in the last 30 days",
+    "expected_status": "clarify",
+    "expected_clarify_ids": ["metric", "top_n"],
+    "answers": {"metric": "Revenue (price x quantity)", "top_n": "5", "date_col": "order_date"},
+    "reference_sql": "SELECT p.name AS product, SUM(o.quantity * p.price) AS value FROM orders o JOIN products p ON p.id = o.product_id WHERE o.order_date >= date('now', '-30 day') GROUP BY 1 ORDER BY value DESC LIMIT 5"
+  },
+  {
+    "id": "ambig_best_last_month",
+    "question": "Best sellers last month",
+    "expected_status": "clarify",
+    "expected_clarify_ids": ["metric", "rank_by"],
+    "answers": {"metric": "Units sold", "rank_by": "product", "top_n": "5", "date_col": "order_date"},
+    "reference_sql": "SELECT p.name AS product, SUM(o.quantity) AS value FROM orders o JOIN products p ON p.id = o.product_id WHERE o.order_date >= date('now', 'start of month', '-1 month') AND o.order_date < date('now', 'start of month') GROUP BY 1 ORDER BY value DESC LIMIT 5"
+  },
+  {
+    "id": "ambig_sales_performance",
+    "question": "Customer sales performance",
+    "expected_status": "clarify",
+    "expected_clarify_ids": ["metric"],
+    "answers": {"metric": "Number of orders"},
+    "reference_sql": "SELECT c.name AS customer, COUNT(*) AS value FROM orders o JOIN customers c ON c.id = o.customer_id GROUP BY 1 ORDER BY value DESC"
+  }
+]
